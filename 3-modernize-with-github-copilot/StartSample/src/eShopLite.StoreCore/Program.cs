@@ -1,8 +1,30 @@
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 using eShopLite.StoreCore.Data;
 using eShopLite.StoreCore.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configure JSON console logging for cloud environments (Azure App Service / Container Apps)
+builder.Logging.AddJsonConsole(options =>
+{
+    options.IncludeScopes = true;
+    options.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
+    options.UseUtcTimestamp = true;
+    options.JsonWriterOptions = new System.Text.Json.JsonWriterOptions { Indented = false };
+});
+
+// Add OpenTelemetry with Azure Monitor (Application Insights)
+var appInsightsConnectionString = builder.Configuration["ApplicationInsights:ConnectionString"];
+if (!string.IsNullOrEmpty(appInsightsConnectionString))
+{
+    builder.Services.AddOpenTelemetry()
+        .UseAzureMonitor(options =>
+        {
+            options.ConnectionString = appInsightsConnectionString;
+        });
+}
+
 builder.Services.AddHttpForwarder();
 
 // Add services to the container.
