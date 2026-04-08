@@ -1,0 +1,301 @@
+# Plan-to-Tasks Traceability Checkpoint (Consolidated)
+# Merged from: plan-to-tasks-phase-1.yaml, plan-to-tasks-phase-2.yaml, plan-to-tasks-phase-3.yaml
+# Generated: 2026-04-08
+
+metadata:
+  generated: "2026-04-08"
+  source_plan: ".github/modernize/1-eshoplite-modernization/plan.md"
+  target_tasks: ".github/modernize/1-eshoplite-modernization/tasks.md"
+  source_fragments:
+    - "checkpoints/plan-to-tasks-phase-1.yaml"
+    - "checkpoints/plan-to-tasks-phase-2.yaml"
+    - "checkpoints/plan-to-tasks-phase-3.yaml"
+
+# ─── Summary ──────────────────────────────────────────────────────────
+
+summary:
+  plan_items_total: 11
+  plan_items_covered: 11
+  coverage_percentage: 100.0
+  tasks_generated: 56
+  phases: 3
+  gate_tasks: 3
+  requirements_total: 12
+  requirements_covered: 12
+
+# ─── Phase 1: Domain Separation & Infrastructure Foundation ───────────
+
+phase_1:
+  phase_id: "Phase-1"
+  phase_title: "Domain Separation & Infrastructure Foundation"
+  user_story: "US1"
+  total_tasks: 15
+  task_id_range: "T100-T114"
+
+  plan_items_covered:
+    - item_id: "1.1"
+      title: "Split IStoreService into domain-specific interfaces"
+      tasks: ["T100", "T101", "T102", "T103", "T104", "T109"]
+      status: "covered"
+
+    - item_id: "1.2"
+      title: "Split HomeController into domain controllers"
+      tasks: ["T105", "T106", "T107", "T108", "T110"]
+      status: "covered"
+
+    - item_id: "1.3"
+      title: "Extract seed data into IEntityTypeConfiguration classes"
+      tasks: ["T111", "T112", "T113"]
+      status: "covered"
+
+    - item_id: "gate"
+      title: "Phase 1 build gate verification"
+      tasks: ["T114"]
+      status: "covered"
+
+  requirements_covered:
+    - req_id: "REQ-001"
+      description: "Domain separation"
+      tasks: ["T100", "T101", "T102", "T103", "T104", "T105", "T106", "T107", "T108", "T109"]
+
+    - req_id: "REQ-002"
+      description: "Backward compatibility"
+      tasks: ["T105", "T106", "T107", "T110", "T114"]
+
+    - req_id: "REQ-006"
+      description: "Seed data extraction"
+      tasks: ["T111", "T112", "T113"]
+
+  critical_path:
+    - "T100"
+    - "T102"
+    - "T104"
+    - "T105"
+    - "T107"
+    - "T108"
+    - "T109"
+    - "T114"
+
+  parallel_entry_points:
+    - ["T100", "T101", "T111", "T112"]
+
+# ─── Phase 2: Dependency Modernization ────────────────────────────────
+
+phase_2:
+  phase_id: "Phase-2"
+  phase_title: "Dependency Modernization"
+  user_story: "US2"
+  total_tasks: 17
+  task_id_range: "T200-T216"
+
+  plan_items_covered:
+    - item_id: "2.1"
+      item_title: "Replace Newtonsoft.Json with System.Text.Json"
+      requirement: "REQ-003"
+      tasks: ["T200", "T201", "T202", "T203"]
+      status: "covered"
+      notes: "T200/T201 parallelizable; T203 is verification gate"
+
+    - item_id: "2.2"
+      item_title: "Evaluate and remove SystemWebAdapters"
+      requirement: "REQ-011"
+      tasks: ["T204", "T205", "T206", "T207"]
+      status: "covered"
+      notes: "T204 is audit gate; T207 is verification gate"
+
+    - item_id: "2.3"
+      item_title: "Convert data access to async/await"
+      requirement: "REQ-004"
+      tasks: ["T208", "T209", "T210", "T211", "T212", "T213", "T214", "T215"]
+      status: "covered"
+      notes: "T208/T209/T210 parallelizable; T215 is verification gate"
+
+  build_gate:
+    task: "T216"
+    description: "Phase 2 final verification and build gate"
+    covers_items: ["2.1", "2.2", "2.3"]
+
+  requirements_coverage:
+    - req_id: "REQ-003"
+      description: "Replace Newtonsoft.Json with System.Text.Json"
+      plan_item: "2.1"
+      tasks: ["T200", "T201", "T202", "T203"]
+      status: "covered"
+
+    - req_id: "REQ-004"
+      description: "Convert synchronous data access to async/await"
+      plan_item: "2.3"
+      tasks: ["T208", "T209", "T210", "T211", "T212", "T213", "T214", "T215"]
+      status: "covered"
+
+    - req_id: "REQ-011"
+      description: "Evaluate and remove SystemWebAdapters"
+      plan_item: "2.2"
+      tasks: ["T204", "T205", "T206", "T207"]
+      status: "covered"
+
+# ─── Phase 3: Code Quality, Observability & Test Foundation ───────────
+
+phase_3:
+  phase_id: "Phase-3"
+  phase_title: "Code Quality, Observability & Test Foundation"
+  user_stories: ["US3", "US4"]
+  total_tasks: 24
+  task_id_range: "T300-T323"
+  prerequisite: "Phase-2 complete"
+
+  plan_items_covered:
+    - item_id: "3.1"
+      title: "Unify namespaces under eShopLite.StoreCore.*"
+      requirements: ["REQ-005"]
+      success_criteria: ["SC-004"]
+      tasks: ["T300", "T301", "T302", "T303", "T304", "T305"]
+      status: "covered"
+
+    - item_id: "3.2"
+      title: "Replace ViewBag with strongly-typed view models"
+      requirements: ["REQ-007"]
+      tasks: ["T306", "T307", "T308", "T309", "T310", "T311", "T312"]
+      status: "covered"
+
+    - item_id: "3.3"
+      title: "Add structured logging with ILogger<T>"
+      requirements: ["REQ-009"]
+      tasks: ["T313", "T314", "T315", "T316"]
+      status: "covered"
+
+    - item_id: "3.4"
+      title: "Add health check endpoint"
+      requirements: ["REQ-008"]
+      success_criteria: ["SC-005"]
+      tasks: ["T317"]
+      status: "covered"
+
+    - item_id: "3.5"
+      title: "Add xUnit test project"
+      requirements: ["REQ-010"]
+      success_criteria: ["SC-006"]
+      tasks: ["T318", "T319", "T320", "T321", "T322"]
+      status: "covered"
+
+  cross_cutting:
+    - requirement: "REQ-012"
+      description: "Single deployable unit maintained"
+      verification: "T323 — full solution build gate"
+
+  gate_task: "T323"
+  gate_checks:
+    - "dotnet build eShopLite.sln — zero errors"
+    - "dotnet test eShopLite.sln — all tests pass"
+    - "grep -r StoreFx src/ — zero matches"
+    - "grep -r ViewBag.Message src/ — zero matches"
+    - "GET /health — HTTP 200"
+
+# ─── Consolidated Validation ──────────────────────────────────────────
+
+validation:
+  passed: true
+  plan_items_total: 11
+  plan_items_covered: 11
+  coverage_percentage: 100.0
+  tasks_generated: 56
+  all_plan_items_covered: true
+  all_requirements_traced: true
+  all_tasks_have_plan_reference: true
+  missing_items: []
+  orphan_tasks: []
+  gate_tasks_per_phase:
+    - phase: "Phase-1"
+      gate_task: "T114"
+    - phase: "Phase-2"
+      gate_task: "T216"
+    - phase: "Phase-3"
+      gate_task: "T323"
+
+# ─── Full Requirement Traceability ────────────────────────────────────
+
+requirement_traceability:
+  - req_id: "REQ-001"
+    description: "Domain separation"
+    phase: "Phase-1"
+    plan_items: ["1.1", "1.2"]
+    tasks: ["T100", "T101", "T102", "T103", "T104", "T105", "T106", "T107", "T108", "T109"]
+    status: "covered"
+
+  - req_id: "REQ-002"
+    description: "Backward URL compatibility"
+    phase: "Phase-1"
+    plan_items: ["1.2"]
+    tasks: ["T105", "T106", "T107", "T110", "T114"]
+    status: "covered"
+
+  - req_id: "REQ-003"
+    description: "Replace Newtonsoft.Json → System.Text.Json"
+    phase: "Phase-2"
+    plan_items: ["2.1"]
+    tasks: ["T200", "T201", "T202", "T203"]
+    status: "covered"
+
+  - req_id: "REQ-004"
+    description: "Convert to async/await"
+    phase: "Phase-2"
+    plan_items: ["2.3"]
+    tasks: ["T208", "T209", "T210", "T211", "T212", "T213", "T214", "T215"]
+    status: "covered"
+
+  - req_id: "REQ-005"
+    description: "Unify namespaces"
+    phase: "Phase-3"
+    plan_items: ["3.1"]
+    tasks: ["T300", "T301", "T302", "T303", "T304", "T305"]
+    status: "covered"
+
+  - req_id: "REQ-006"
+    description: "Extract seed data"
+    phase: "Phase-1"
+    plan_items: ["1.3"]
+    tasks: ["T111", "T112", "T113"]
+    status: "covered"
+
+  - req_id: "REQ-007"
+    description: "Replace ViewBag → view models"
+    phase: "Phase-3"
+    plan_items: ["3.2"]
+    tasks: ["T306", "T307", "T308", "T309", "T310", "T311", "T312"]
+    status: "covered"
+
+  - req_id: "REQ-008"
+    description: "Health check endpoint"
+    phase: "Phase-3"
+    plan_items: ["3.4"]
+    tasks: ["T317"]
+    status: "covered"
+
+  - req_id: "REQ-009"
+    description: "Structured logging"
+    phase: "Phase-3"
+    plan_items: ["3.3"]
+    tasks: ["T313", "T314", "T315", "T316"]
+    status: "covered"
+
+  - req_id: "REQ-010"
+    description: "xUnit test project"
+    phase: "Phase-3"
+    plan_items: ["3.5"]
+    tasks: ["T318", "T319", "T320", "T321", "T322"]
+    status: "covered"
+
+  - req_id: "REQ-011"
+    description: "Evaluate/remove SystemWebAdapters"
+    phase: "Phase-2"
+    plan_items: ["2.2"]
+    tasks: ["T204", "T205", "T206", "T207"]
+    status: "covered"
+
+  - req_id: "REQ-012"
+    description: "Single deployable unit"
+    phase: "All"
+    plan_items: ["constraint"]
+    tasks: ["T114", "T216", "T323"]
+    status: "covered"
+    notes: "Cross-cutting constraint verified at each phase gate"

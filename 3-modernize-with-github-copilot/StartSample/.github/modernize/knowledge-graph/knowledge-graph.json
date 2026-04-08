@@ -1,0 +1,484 @@
+{
+  "metadata": {
+    "projectName": "eShopLite",
+    "generatedAt": "2026-04-08T00:00:00Z",
+    "generator": "manual-dotnet-analysis",
+    "language": "csharp",
+    "framework": "ASP.NET Core MVC 9.0",
+    "buildSystem": "dotnet-sdk",
+    "targetFramework": "net9.0"
+  },
+  "nodes": [
+    {
+      "id": "system:eShopLite",
+      "type": "system",
+      "name": "eShopLite",
+      "description": "E-commerce lite application for outdoor products and store locations",
+      "solutionFile": "eShopLite.sln"
+    },
+    {
+      "id": "module:eShopLite.StoreCore:net9.0",
+      "type": "module",
+      "name": "eShopLite.StoreCore",
+      "description": "Monolithic ASP.NET Core MVC application containing all business logic, data access, and presentation",
+      "targetFramework": "net9.0",
+      "projectFile": "src/eShopLite.StoreCore/eShopLite.StoreCore.csproj",
+      "projectType": "Microsoft.NET.Sdk.Web",
+      "packages": [
+        { "name": "Microsoft.AspNetCore.SystemWebAdapters.CoreServices", "version": "1.3.0", "scope": "compile" },
+        { "name": "Microsoft.EntityFrameworkCore", "version": "9.0.0", "scope": "compile" },
+        { "name": "Microsoft.EntityFrameworkCore.InMemory", "version": "9.0.0", "scope": "compile" },
+        { "name": "Newtonsoft.Json", "version": "13.0.3", "scope": "compile" },
+        { "name": "Yarp.ReverseProxy", "version": "2.0.1", "scope": "compile" }
+      ],
+      "configuration": {
+        "nullable": "enable",
+        "implicitUsings": "enable"
+      }
+    },
+    {
+      "id": "class:eShopLite.StoreFx.Controllers.HomeController",
+      "type": "class",
+      "name": "HomeController",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreFx.Controllers",
+      "package": "eShopLite.StoreFx.Controllers",
+      "layer": "controller",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Controllers/HomeController.cs",
+      "superclass": "Controller",
+      "annotations": [],
+      "methods": ["Index", "Products", "Stores"],
+      "dependencies": ["IStoreService"],
+      "concerns": ["Product catalog display", "Store location display", "Home page rendering"]
+    },
+    {
+      "id": "interface:eShopLite.StoreCore.Services.IStoreService",
+      "type": "interface",
+      "name": "IStoreService",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreCore.Services",
+      "package": "eShopLite.StoreCore.Services",
+      "layer": "service",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Services/StoreService.cs",
+      "methods": ["GetProducts", "GetStores"]
+    },
+    {
+      "id": "class:eShopLite.StoreCore.Services.StoreService",
+      "type": "class",
+      "name": "StoreService",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreCore.Services",
+      "package": "eShopLite.StoreCore.Services",
+      "layer": "service",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Services/StoreService.cs",
+      "superclass": null,
+      "annotations": [],
+      "methods": ["GetProducts", "GetStores"],
+      "dependencies": ["IStoreDbContext"],
+      "concerns": ["Product retrieval", "Store retrieval"]
+    },
+    {
+      "id": "interface:eShopLite.StoreCore.Data.IStoreDbContext",
+      "type": "interface",
+      "name": "IStoreDbContext",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreCore.Data",
+      "package": "eShopLite.StoreCore.Data",
+      "layer": "repository",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Data/StoreDbContext.cs",
+      "methods": ["SaveChanges"],
+      "properties": ["Products", "Stores"]
+    },
+    {
+      "id": "class:eShopLite.StoreCore.Data.StoreDbContext",
+      "type": "class",
+      "name": "StoreDbContext",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreCore.Data",
+      "package": "eShopLite.StoreCore.Data",
+      "layer": "repository",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Data/StoreDbContext.cs",
+      "superclass": "DbContext",
+      "annotations": [],
+      "methods": ["OnModelCreating"],
+      "properties": ["Products", "Stores"],
+      "concerns": ["Data access", "Seed data management", "Entity configuration"],
+      "issues": ["Seed data embedded in OnModelCreating", "In-memory database only"]
+    },
+    {
+      "id": "class:eShopLite.StoreFx.Models.Product",
+      "type": "class",
+      "name": "Product",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreFx.Models",
+      "package": "eShopLite.StoreFx.Models",
+      "layer": "model",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Models/Product.cs",
+      "annotations": ["JsonProperty"],
+      "properties": ["Id", "Name", "Description", "Price", "ImageUrl"],
+      "domain": "ProductCatalog",
+      "issues": ["Uses Newtonsoft.Json attributes instead of System.Text.Json"]
+    },
+    {
+      "id": "class:eShopLite.StoreFx.Models.StoreInfo",
+      "type": "class",
+      "name": "StoreInfo",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreFx.Models",
+      "package": "eShopLite.StoreFx.Models",
+      "layer": "model",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Models/StoreInfo.cs",
+      "annotations": ["JsonProperty"],
+      "properties": ["Id", "Name", "City", "State", "Hours"],
+      "domain": "StoreLocations",
+      "issues": ["Uses Newtonsoft.Json attributes instead of System.Text.Json"]
+    },
+    {
+      "id": "class:eShopLite.StoreCore.Program",
+      "type": "class",
+      "name": "Program",
+      "moduleName": "eShopLite.StoreCore",
+      "namespace": "eShopLite.StoreCore",
+      "package": "eShopLite.StoreCore",
+      "layer": "config",
+      "language": "csharp",
+      "filePath": "src/eShopLite.StoreCore/Program.cs",
+      "concerns": [
+        "DI container configuration",
+        "Middleware pipeline setup",
+        "Database initialization",
+        "YARP reverse proxy configuration",
+        "SystemWebAdapters registration"
+      ]
+    },
+    {
+      "id": "view:Home/Index",
+      "type": "view",
+      "name": "Index.cshtml",
+      "moduleName": "eShopLite.StoreCore",
+      "layer": "presentation",
+      "filePath": "src/eShopLite.StoreCore/Views/Home/Index.cshtml",
+      "concerns": ["Static landing page with ASP.NET boilerplate content"]
+    },
+    {
+      "id": "view:Home/Products",
+      "type": "view",
+      "name": "Products.cshtml",
+      "moduleName": "eShopLite.StoreCore",
+      "layer": "presentation",
+      "filePath": "src/eShopLite.StoreCore/Views/Home/Products.cshtml",
+      "model": "IEnumerable<Product>",
+      "concerns": ["Product catalog table rendering"]
+    },
+    {
+      "id": "view:Home/Stores",
+      "type": "view",
+      "name": "Stores.cshtml",
+      "moduleName": "eShopLite.StoreCore",
+      "layer": "presentation",
+      "filePath": "src/eShopLite.StoreCore/Views/Home/Stores.cshtml",
+      "model": "IEnumerable<StoreInfo>",
+      "concerns": ["Store locations table rendering"]
+    },
+    {
+      "id": "view:Shared/_Layout",
+      "type": "view",
+      "name": "_Layout.cshtml",
+      "moduleName": "eShopLite.StoreCore",
+      "layer": "presentation",
+      "filePath": "src/eShopLite.StoreCore/Views/Shared/_Layout.cshtml",
+      "concerns": ["Master page layout", "Navigation", "Bootstrap/jQuery references"]
+    }
+  ],
+  "edges": [
+    {
+      "from": "system:eShopLite",
+      "to": "module:eShopLite.StoreCore:net9.0",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "class:eShopLite.StoreFx.Controllers.HomeController",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "class:eShopLite.StoreCore.Services.StoreService",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "interface:eShopLite.StoreCore.Services.IStoreService",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "class:eShopLite.StoreCore.Data.StoreDbContext",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "interface:eShopLite.StoreCore.Data.IStoreDbContext",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "class:eShopLite.StoreFx.Models.Product",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "class:eShopLite.StoreFx.Models.StoreInfo",
+      "type": "contains"
+    },
+    {
+      "from": "module:eShopLite.StoreCore:net9.0",
+      "to": "class:eShopLite.StoreCore.Program",
+      "type": "contains"
+    },
+    {
+      "from": "class:eShopLite.StoreFx.Controllers.HomeController",
+      "to": "interface:eShopLite.StoreCore.Services.IStoreService",
+      "type": "depends_on",
+      "scope": "constructor-injection"
+    },
+    {
+      "from": "class:eShopLite.StoreCore.Services.StoreService",
+      "to": "interface:eShopLite.StoreCore.Services.IStoreService",
+      "type": "implements"
+    },
+    {
+      "from": "class:eShopLite.StoreCore.Services.StoreService",
+      "to": "interface:eShopLite.StoreCore.Data.IStoreDbContext",
+      "type": "depends_on",
+      "scope": "constructor-injection"
+    },
+    {
+      "from": "class:eShopLite.StoreCore.Data.StoreDbContext",
+      "to": "interface:eShopLite.StoreCore.Data.IStoreDbContext",
+      "type": "implements"
+    },
+    {
+      "from": "class:eShopLite.StoreCore.Data.StoreDbContext",
+      "to": "class:eShopLite.StoreFx.Models.Product",
+      "type": "depends_on",
+      "scope": "entity-mapping"
+    },
+    {
+      "from": "class:eShopLite.StoreCore.Data.StoreDbContext",
+      "to": "class:eShopLite.StoreFx.Models.StoreInfo",
+      "type": "depends_on",
+      "scope": "entity-mapping"
+    },
+    {
+      "from": "class:eShopLite.StoreCore.Data.StoreDbContext",
+      "to": "class:Microsoft.EntityFrameworkCore.DbContext",
+      "type": "extends"
+    },
+    {
+      "from": "class:eShopLite.StoreFx.Controllers.HomeController",
+      "to": "class:Microsoft.AspNetCore.Mvc.Controller",
+      "type": "extends"
+    },
+    {
+      "from": "view:Home/Products",
+      "to": "class:eShopLite.StoreFx.Models.Product",
+      "type": "depends_on",
+      "scope": "view-model"
+    },
+    {
+      "from": "view:Home/Stores",
+      "to": "class:eShopLite.StoreFx.Models.StoreInfo",
+      "type": "depends_on",
+      "scope": "view-model"
+    }
+  ],
+  "analysis": {
+    "architecture": {
+      "pattern": "Monolithic MVC",
+      "layers": ["Presentation (Views/Razor)", "Controller", "Service", "Data Access (EF Core)", "Model"],
+      "description": "Traditional layered monolith with single controller handling all routes, single service aggregating both domains, and shared DbContext"
+    },
+    "domains": {
+      "identified": [
+        {
+          "name": "ProductCatalog",
+          "entities": ["Product"],
+          "operations": ["GetProducts"],
+          "views": ["Products.cshtml"],
+          "description": "Product listing and display for the outdoor equipment catalog"
+        },
+        {
+          "name": "StoreLocations",
+          "entities": ["StoreInfo"],
+          "operations": ["GetStores"],
+          "views": ["Stores.cshtml"],
+          "description": "Physical store information including location and operating hours"
+        },
+        {
+          "name": "SharedInfrastructure",
+          "entities": [],
+          "operations": [],
+          "views": ["_Layout.cshtml", "Index.cshtml"],
+          "description": "Cross-cutting concerns: navigation, layout, home page, DI configuration, reverse proxy"
+        }
+      ],
+      "couplingPoints": [
+        "HomeController serves both Product and Store domains",
+        "StoreService interface combines Product and Store operations",
+        "StoreDbContext contains DbSets for both domains",
+        "Shared namespace eShopLite.StoreFx.Models for both entity types"
+      ]
+    },
+    "issues": [
+      {
+        "id": "ISSUE-001",
+        "severity": "medium",
+        "category": "dependency",
+        "title": "Newtonsoft.Json dependency",
+        "description": "Models use Newtonsoft.Json [JsonProperty] attributes. System.Text.Json is the modern .NET standard and is included by default.",
+        "affectedFiles": ["Models/Product.cs", "Models/StoreInfo.cs"],
+        "recommendation": "Replace [JsonProperty] with [JsonPropertyName] from System.Text.Json"
+      },
+      {
+        "id": "ISSUE-002",
+        "severity": "medium",
+        "category": "architecture",
+        "title": "Mixed namespace conventions",
+        "description": "Controllers use namespace eShopLite.StoreFx.Controllers but project is eShopLite.StoreCore. Models use eShopLite.StoreFx.Models.",
+        "affectedFiles": ["Controllers/HomeController.cs", "Models/Product.cs", "Models/StoreInfo.cs"],
+        "recommendation": "Unify namespaces under eShopLite.StoreCore.*"
+      },
+      {
+        "id": "ISSUE-003",
+        "severity": "high",
+        "category": "architecture",
+        "title": "Single controller handling multiple domains",
+        "description": "HomeController handles Products, Stores, and Index — three distinct responsibilities.",
+        "affectedFiles": ["Controllers/HomeController.cs"],
+        "recommendation": "Split into ProductsController, StoresController, and HomeController"
+      },
+      {
+        "id": "ISSUE-004",
+        "severity": "high",
+        "category": "architecture",
+        "title": "Service interface combines unrelated domains",
+        "description": "IStoreService defines both GetProducts() and GetStores() — violates Interface Segregation Principle.",
+        "affectedFiles": ["Services/StoreService.cs"],
+        "recommendation": "Split into IProductService and IStoreLocationService"
+      },
+      {
+        "id": "ISSUE-005",
+        "severity": "medium",
+        "category": "data",
+        "title": "Seed data embedded in DbContext",
+        "description": "Large seed data block in OnModelCreating couples test data with schema definition.",
+        "affectedFiles": ["Data/StoreDbContext.cs"],
+        "recommendation": "Extract seed data into IEntityTypeConfiguration classes or separate seeding service"
+      },
+      {
+        "id": "ISSUE-006",
+        "severity": "low",
+        "category": "data",
+        "title": "In-memory database only",
+        "description": "No persistent database provider configured. Production deployment requires a real database.",
+        "affectedFiles": ["Program.cs"],
+        "recommendation": "Add configuration-driven provider selection (InMemory for dev, SQL/PostgreSQL for prod)"
+      },
+      {
+        "id": "ISSUE-007",
+        "severity": "low",
+        "category": "presentation",
+        "title": "ViewBag usage instead of strongly-typed view models",
+        "description": "Controller uses ViewBag.Message for passing data to views instead of view models.",
+        "affectedFiles": ["Controllers/HomeController.cs"],
+        "recommendation": "Create dedicated view models with strongly-typed properties"
+      },
+      {
+        "id": "ISSUE-008",
+        "severity": "low",
+        "category": "dependency",
+        "title": "SystemWebAdapters in modern app",
+        "description": "SystemWebAdapters provides compatibility with legacy ASP.NET Framework code. In a pure .NET 9.0 app, this may be unnecessary.",
+        "affectedFiles": ["Program.cs", "eShopLite.StoreCore.csproj"],
+        "recommendation": "Evaluate if SystemWebAdapters is still needed; remove if no legacy code depends on it"
+      },
+      {
+        "id": "ISSUE-009",
+        "severity": "low",
+        "category": "quality",
+        "title": "No async data access",
+        "description": "StoreService uses synchronous .ToList() instead of async .ToListAsync().",
+        "affectedFiles": ["Services/StoreService.cs"],
+        "recommendation": "Convert to async/await pattern with ToListAsync()"
+      },
+      {
+        "id": "ISSUE-010",
+        "severity": "low",
+        "category": "quality",
+        "title": "No test project",
+        "description": "Solution has no unit or integration test projects.",
+        "affectedFiles": ["eShopLite.sln"],
+        "recommendation": "Add xUnit test project with tests for Service and Controller layers"
+      }
+    ],
+    "decompositionStrategy": {
+      "phase1_monolithCleanup": {
+        "description": "Refactor within the monolith to establish clean domain boundaries",
+        "steps": [
+          "Unify namespaces under eShopLite.StoreCore",
+          "Split IStoreService into IProductService and IStoreLocationService",
+          "Split HomeController into ProductsController and StoresController",
+          "Extract seed data from DbContext",
+          "Replace Newtonsoft.Json with System.Text.Json",
+          "Add async data access patterns",
+          "Add unit test project"
+        ]
+      },
+      "phase2_domainIsolation": {
+        "description": "Isolate domains with separate DbContexts and project structure",
+        "steps": [
+          "Create separate DbContexts: ProductDbContext and StoreDbContext",
+          "Create class library projects for each domain",
+          "Introduce domain-specific view models",
+          "Add health check endpoints",
+          "Add structured logging"
+        ]
+      },
+      "phase3_serviceExtraction": {
+        "description": "Extract domains into independent services behind API gateway",
+        "steps": [
+          "Create Product Catalog API service",
+          "Create Store Locations API service",
+          "Convert MVC frontend to consume APIs",
+          "Configure YARP as API gateway",
+          "Add containerization support (Dockerfile)"
+        ]
+      }
+    },
+    "statistics": {
+      "totalClasses": 5,
+      "totalInterfaces": 2,
+      "totalViews": 4,
+      "totalControllers": 1,
+      "totalServices": 1,
+      "totalModels": 2,
+      "totalPackages": 5,
+      "layerDistribution": {
+        "controller": 1,
+        "service": 2,
+        "repository": 2,
+        "model": 2,
+        "config": 1,
+        "presentation": 4
+      }
+    }
+  }
+}
