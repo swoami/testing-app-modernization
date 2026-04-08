@@ -1,18 +1,18 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 
-namespace eShopLite.StoreFx.Models
+namespace eShopLite.StoreCore.Models
 {
     public class StoreInfo
     {
-        [JsonProperty("id")]
+        [JsonPropertyName("id")]
         public int Id { get; set; }
-        [JsonProperty("name")]
-        public string Name { get; set; }
-        [JsonProperty("city")]
-        public string City { get; set; }
-        [JsonProperty("state")]
-        public string State { get; set; }
-        [JsonProperty("hours")]
-        public string Hours { get; set; }
+        [JsonPropertyName("name")]
+        public required string Name { get; set; }
+        [JsonPropertyName("city")]
+        public required string City { get; set; }
+        [JsonPropertyName("state")]
+        public required string State { get; set; }
+        [JsonPropertyName("hours")]
+        public required string Hours { get; set; }
     }
 }

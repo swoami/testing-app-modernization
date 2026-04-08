@@ -3,18 +3,19 @@ using eShopLite.StoreCore.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddSystemWebAdapters();
 builder.Services.AddHttpForwarder();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddHealthChecks();
 
 // Add Entity Framework Core with In-Memory database
 builder.Services.AddDbContext<StoreDbContext>(options =>
     options.UseInMemoryDatabase("StoreDatabase"));
 
-// Add StoreService and DbContext
-builder.Services.AddScoped<IStoreService, StoreService>();
+// Add domain services and DbContext
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IStoreLocationService, StoreLocationService>();
 builder.Services.AddScoped<IStoreDbContext>(provider => provider.GetService<StoreDbContext>()!);
 
 var app = builder.Build();
@@ -36,9 +37,9 @@ app.UseStaticFiles();
 
 app.UseRouting();
 app.UseAuthorization();
-app.UseSystemWebAdapters();
 
 app.MapDefaultControllerRoute();
+app.MapHealthChecks("/health");
 
 // Only set up the forwarder if ProxyTo is configured
 var proxyTo = app.Configuration["ProxyTo"];

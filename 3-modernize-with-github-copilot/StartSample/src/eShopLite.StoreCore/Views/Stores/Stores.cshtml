@@ -1,16 +1,15 @@
-﻿@using eShopLite.StoreFx.Models
-@model IEnumerable<StoreInfo>
+﻿@using eShopLite.StoreCore.Models
+@model StoresViewModel
 @{
   ViewBag.Title = "Stores";
-  var stores = Model;
 }
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
 <main aria-labelledby="title">
   <h2 id="title">@ViewBag.Title</h2>
-  <h3>@ViewBag.Message</h3>
+  <h3>@Model.Message</h3>
 
-  @if (stores == null)
+  @if (!Model.Stores.Any())
   {
     <div class="text-center p-3">
       <div class="spinner-container">
@@ -30,7 +29,7 @@
         </tr>
       </thead>
       <tbody>
-        @foreach (var store in stores)
+        @foreach (var store in Model.Stores)
         {
           <tr>
             <td><strong>@store.Name</strong></td>

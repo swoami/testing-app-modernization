@@ -1,14 +1,13 @@
-﻿@using eShopLite.StoreFx.Models
-@model IEnumerable<Product>
+﻿@using eShopLite.StoreCore.Models
+@model ProductsViewModel
 @{
   ViewBag.Title = "Products";
-  var products = Model;
 }
 <main aria-labelledby="title">
   <h2 id="title">@ViewBag.Title</h2>
-  <h3>@ViewBag.Message</h3>
+  <h3>@Model.Message</h3>
 
-  @if (products == null)
+  @if (!Model.Products.Any())
   {
     <p><em>Loading...</em></p>
   }
@@ -24,7 +23,7 @@
         </tr>
       </thead>
       <tbody>
-        @foreach (var product in products)
+        @foreach (var product in Model.Products)
         {
           <tr>
             <td>@product.Id</td>
